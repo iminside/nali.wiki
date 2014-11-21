@@ -184,8 +184,8 @@
 		_opacity: 1
 
 		cloning: ->
-			@getter 'opacity', => @_opacity
-			@setter 'opacity', ( @_opacity ) => 
+			@getter 'opacity', -> @_opacity
+			@setter 'opacity', ( @_opacity ) -> 
 
 	photo = Nali.Photo.clone()
 	console.log photo.opacity
