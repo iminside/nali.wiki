@@ -1,12 +1,7 @@
+Базовый объект клиентской части, является родителем всех объектов, предоставляет методы доступные в любом объекте системы:
 
-> Базовый объект клиентской части, является родителем всех объектов, 
-предоставляет методы доступные в любом объекте системы
-
-#### Методы
-
-* **extend( obj )** - создает объект-расширение имеющегося объекта системы, возможно расширение сразу несколькими объектами
-
-##### Практический пример
+* **`extend( obj )`** 
+создает объект-расширение имеющегося объекта системы, возможно расширение сразу несколькими объектами
 
 ```coffeescript
 	Nali.extend Audio:
@@ -96,11 +91,8 @@
 Методы `extension`, `initialize` и `cloning` не обязательны и запускаются только если они существуют.
 Такая схема запуска позволяет безболезненно переопределять их в дочерних расширениях не заботясь о вызове "super" - одноименного родительского метода. 
 
- ***
-
-* **expand( params )** - расширяет любой существующий объект системы, переопределяет имеющиеся, либо добавляет новые свойства и методы 
-
-##### Практический пример
+* **`expand( params )`**
+расширяет любой существующий объект системы, переопределяет имеющиеся, либо добавляет новые свойства и методы 
 
 ```coffeescript
 	Nali.Audio.Player.expand 
@@ -113,11 +105,8 @@
 			# добавим новый метод
 ```
 
-***
-
-* **clone( params )** - создает клон объекта с необходимыми свойствами и методами, запускает методы `cloning`, по порядку, начиная с Nali, в контексте нового клона
-
-##### Практический пример
+* **`clone( params )`** 
+создает клон объекта с необходимыми свойствами и методами, запускает методы `cloning`, по порядку, начиная с Nali, в контексте нового клона
 ```coffeescript
 	list = Nali.Audio.Playlist.clone
 		# создадим клон объекта Nali.Audio.Playlist
@@ -133,11 +122,8 @@
 	# > 'Playlist', [ '1.mp3', '2.mp3', '3.mp3' ], true
 ```
 
-***
-
-* **childOf( parent )** - проверяет является ли объект системы потомком другого объекта, принимает как сам объект-родитель, так и его имя, возвращает true или false
-
-##### Практический пример
+* **`childOf( parent )`**
+проверяет является ли объект системы потомком другого объекта, принимает как сам объект-родитель, так и его имя, возвращает true или false
 ```coffeescript
 	list = Nali.Audio.Playlist.clone()
 	console.log list.childOf 'Playlist'
@@ -160,11 +146,9 @@
 	# > true
 ```
 
-***
+* **`copy( obj )`** 
+создает копию объекта, копирует только собственные свойства и методы
 
-* **copy( obj )** - создает копию объекта, копирует только собственные свойства и методы
-
-##### Практический пример
 ```coffeescript
 	obj  = name: 'Rabbit', speed: 10
 	copy = Nali.copy obj
@@ -172,20 +156,18 @@
 	# > { name: 'Rabbit', speed: 10 }, false
 ```
 
-***
-
-* **getter( property, callback )** - устанавливает функцию getter, обертка вокруг \__defineGetter__
-* **setter( property, callback )** - устанавливает функцию setter, обертка вокруг \__defineSetter__
-
-##### Практический пример
+* **`getter( property, callback )`** 
+устанавливает функцию getter, обертка вокруг `__defineGetter__`
+* **`setter( property, callback )`** 
+устанавливает функцию setter, обертка вокруг `__defineSetter__`
 ```coffeescript
 	Nali.extend Photo: 
   
 		_opacity: 1
 
 		cloning: ->
-			@getter 'opacity', -> @_opacity
-			@setter 'opacity', ( @_opacity ) -> 
+			@getter 'opacity', => @_opacity
+			@setter 'opacity', ( @_opacity ) => 
 
 	photo = Nali.Photo.clone()
 	console.log photo.opacity
@@ -195,11 +177,9 @@
 	# > 0.5
 ```
 
-***
+* **`access( obj )`**
+устанавливает getter'ы и setter'ы к собственным свойствам какого либо объекта
 
-* **access( obj )** - устанавливает getter'ы и setter'ы к собственным свойствам какого либо объекта
-
-##### Практический пример
 ```coffeescript
 	Nali.extend Photo: 
 
@@ -213,83 +193,4 @@
 	# > 'jpg'
 ```
 
-***
-
-* **subscribe( observer, event, callback )** - подписывает объект системы на событие своего объекта
-* **subscribeTo( observable, event, callback )** - подписывает свой объект на событие другого объекта системы (тот же subscribe только наоборот)
-* **subscribeOne( observer, event, callback )** - тоже же subscribe только сработает один раз
-* **subscribeOneTo( observer, event, callback )** - тоже же subscribeTo только сработает один раз
-* **unsubscribe( observer, [ event ] )** - отписывает объект системы от события своего объекта, если параметр event не определен, то отпишет  от всех событий	
-* **unsubscribeFrom( observable, [ event ] )** - отписывает свой объект от события другого объекта системы, если параметр event не определен, то отпишет  от всех событий (тот же unsubscribe только наоборот) 
-* **unsubscribeAll( [ event ] )** - отписывает от своего объекта все объекты, наблюдающие за событием event, если параметр event не определен, то отпишет всех наблюдателей от всех событий
-* **unsubscribeFromAll( [ event ] )** - отписывает свой объект от события event наблюдаемых объектов, если параметр event неуказан отпишет от всех событий всех объектов
-* **trigger( event, args... )** - вызывает срабатывание события event у всех наблюдателей, в обработчики первым параметром передается наблюдаемый объект (тот, который вызывает trigger) затем args..., обработчики событий всегда вызываются в контексте наблюдателя
-
-
-##### Практический пример
-```coffeescript
-	Nali.extend 
-    
-		Rabbit: 
-			ran: ( direction ) ->
-				console.log 'Rabbit ran'
-				@trigger 'ran', ( new Date ), direction
-				@stop()
-			stop: ->
-				console.log 'Rabbit stopped'
-				@trigger 'stop'
-
-		Wolf: 
-			onRabbitRan: ( rabbit, startTime, direction ) ->
-				console.log 'Rabbit start time: ' + startTime
-				console.log 'Rabbit speed: ' + rabbit.speed
-				console.log 'Rabbit direction: ' + direction
-				@ran()
-			onRabbitStop: ->
-				console.log 'Wolf stopped'
-			ran: ->
-				console.log 'Wolf ran'
-
-	rabbit = Nali.Rabbit.clone speed: 10
-	wolf   = Nali.Wolf.clone()
-	rabbit.ran 'north'
-	# > 'Rabbit ran'
-	# > 'Rabbit stopped'
-	rabbit.subscribe wolf, 'ran', wolf.onRabbitRun
-	rabbit.ran 'west'
-	# > 'Rabbit ran'
-	# > 'Rabbit start time: Sat Nov 01 2014 19:21:02 GMT+0300 (MSK) '
-	# > 'Rabbit speed: 10'
-	# > 'Rabbit direction: west'
-	# > 'Wolf ran'
-	# > 'Rabbit stopped'
-	wolf.subscribeTo rabbit, 'stop', wolf.onRabbitStop
-	rabbit.ran 'east'
-	# > 'Rabbit ran'
-	# > 'Rabbit start time: Sat Nov 01 2014 19:21:02 GMT+0300 (MSK) '
-	# > 'Rabbit speed: 10'
-	# > 'Rabbit direction: east'
-	# > 'Wolf ran'
-	# > 'Rabbit stopped'
-	# > 'Wolf stopped'
-	rabbit.unsubscribe wolf, 'ran'
-	rabbit.ran 'north'
-	# > 'Rabbit ran'
-	# > 'Rabbit stopped'
-	# > 'Wolf stopped'
-	wolf.unsubscribeFrom rabbit, 'stop'
-	rabbit.ran 'south'
-	# > 'Rabbit ran'
-	# > 'Rabbit stopped'
-```
-***
 Все вышеперечисленные методы доступны в любом объекте, родителем или прародителем которого является объект Nali
-
-
-
-
-
-
-
-
-
