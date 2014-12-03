@@ -106,8 +106,8 @@ Nali.View.extend NoticeNewMessages:
 client.info message: 'Hello World'
 # на клиенте произойдет вызов 
 @Notice.info message: 'Hello World'
-# аналогично вызываются warning и error
 
+# аналогично вызываются warning и error
 client.warning message: 'Warning'
 client.error message: 'Error'
 ```
