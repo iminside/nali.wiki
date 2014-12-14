@@ -12,7 +12,12 @@ $ bundle exec rake client:compile
 * все Ваши stylesheets-файлы в `public/client/application.css`
 * все Ваши html-шаблоны в `public/index.html`
 
-что позволит в production окружении отдавать их уже готовыми
+что позволит в production окружении отдавать их уже готовыми. 
+Для того, чтобы скомпилировать клиентские файлы для production окружения, находясь при этом в окружении development, необходимо явно задать это окружение в вызове команды
+
+```
+$ bundle exec rake client:compile RACK_ENV=production
+```
 
 #### Удаление скомпилированных клиентских файлов
 ```
